@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: franchise
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/franchisedb
+  main:
+    web-application-type: reactive
+
+---
+spring:
+  config:
+    activate:
+      on-profile: docker
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://mongo:27017/franchisedb}
